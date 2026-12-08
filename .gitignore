@@ -24,3 +24,7 @@ __pycache__/
 # Generated files
 vector_db/
 data/extracted/
+
+# Generated table content
+data/tables/*.json
+data/tables/*.md
