@@ -85,11 +85,30 @@ class CalculatorTests(unittest.TestCase):
         self.assertEqual(result['sources'],[])
 
     def test_text_answer_unchanged(self):
-        c=chunk('house_price')
-        result=answer_question('Explain the model.',retrieve_fn=lambda q,top_k:[c],
-            generate_fn=lambda p:json.dumps({'status':'answered','answer':'Model explanation.','source_ids':[c['id']]}))
-        self.assertEqual(result['answer'],'Model explanation.')
-        self.assertEqual(result['sources'][0]['type'],'formula')
+        c = chunk('house_price')
+        c['text'] = 'The book explains the house price model.'
+
+        # Keep this unit test offline: the verifier is injected as a deterministic
+        # stub so this test checks answer routing, not Gemini network behaviour.
+        def approve_test_answer(prompt):
+            return json.dumps({
+                'verdict': 'supported',
+                'reason': 'The synthetic test evidence supports the test answer.',
+                'unsupported_claims': []
+            })
+
+        result = answer_question(
+            'Explain the model.',
+            retrieve_fn=lambda q, top_k: [c],
+            generate_fn=lambda p: json.dumps({
+                'status': 'answered',
+                'answer': 'The book explains the house price model.',
+                'source_ids': [c['id']]
+            }),
+            review_fn=approve_test_answer
+        )
+        self.assertEqual(result['answer'], 'The book explains the house price model.')
+        self.assertEqual(result['sources'][0]['type'], 'formula')
 
     def test_invalid_citation(self):
         c=chunk('house_price')
