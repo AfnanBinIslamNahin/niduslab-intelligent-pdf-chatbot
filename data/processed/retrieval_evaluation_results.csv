@@ -1,0 +1,31 @@
+id,answerable,relevant_rank,gate_passed,gate_reason,dense_score,lexical_score,top1_page,top1_kind,top1_section
+eval_pos_01,True,1,True,accepted,0.83472,0.153131,8,prose,1.6 Parameters and Hyperparameters
+eval_pos_02,True,1,True,accepted,0.79195,0.132588,24,prose,5.1 Splitting the Data
+eval_pos_03,True,1,True,accepted,0.846327,0.388612,24,prose,5.2 Cross-Validation
+eval_pos_04,True,2,True,accepted,0.784222,0.155196,25,prose,5.3 Measuring Classification Performance
+eval_pos_05,True,1,True,accepted,0.764912,0.15517,27,prose,5.5 Diagnosing Problems
+eval_pos_06,True,2,True,accepted,0.797502,0.153746,16,prose,"3.3 Flexibility, Underfitting and Overfitting"
+eval_pos_07,True,1,True,accepted,0.857095,0.39429,17,prose,3.4 The Bias–Variance Trade-off
+eval_pos_08,True,1,True,accepted,0.816114,0.070553,17,prose,3.5 Regularisation
+eval_pos_09,True,1,True,accepted,0.778718,0.07157,15,formula,3.2 Fitting by Least Squares
+eval_pos_10,True,1,True,accepted,0.7344,0.150272,20,formula,4.1 Logistic Regression
+eval_pos_11,True,1,True,accepted,0.842592,0.19353,21,prose,4.2 Training a Classifier
+eval_pos_12,True,1,True,accepted,0.876712,0.285533,21,prose,4.3 More Than Two Classes
+eval_pos_13,True,2,True,accepted,0.857609,0.254982,22,prose,4.4 Generative and Discriminative Approaches
+eval_pos_14,True,1,True,accepted,0.845071,0.302865,30,prose,6.2 Naïve Bayes
+eval_pos_15,True,1,True,accepted,0.868566,0.208428,35,table,7.2 Ensemble Methods
+eval_pos_16,True,1,True,accepted,0.891161,0.236562,35,prose,7.3 Support Vector Machines
+eval_pos_17,True,1,True,accepted,0.795343,0.23503,41,prose,8.5 Specialised Architectures
+eval_pos_18,True,2,True,accepted,0.789111,0.225262,43,prose,9 Unsupervised Learning
+eval_pos_19,True,1,True,accepted,0.892641,0.325809,44,prose,9.2 Gaussian Mixture Models
+eval_pos_20,True,1,True,accepted,0.732303,0.102529,46,prose,9.3 Dimensionality Reduction
+eval_neg_01,False,,False,below_dense_threshold,0.580751,0.019576,16,prose,3.2 Fitting by Least Squares
+eval_neg_02,False,,False,below_dense_threshold,0.40257,0.028157,10,prose,2.1 Representing Data
+eval_neg_03,False,,False,below_dense_threshold,0.345948,0.133024,26,table,5.3 Measuring Classification Performance
+eval_neg_04,False,,False,below_dense_threshold,0.440656,0.061484,48,prose,A.4 Further Reading
+eval_neg_05,False,,False,below_dense_threshold,0.546535,0.0,13,formula,2.3 Optimisation
+eval_neg_06,False,,False,below_dense_threshold,0.511136,0.042433,30,formula,6.1 k-Nearest Neighbours
+eval_neg_07,False,,False,below_dense_threshold,0.389984,0.019941,48,prose,A.4 Further Reading
+eval_neg_08,False,,False,below_dense_threshold,0.482407,0.069987,48,prose,A.4 Further Reading
+eval_neg_09,False,,False,below_dense_threshold,0.489852,0.034825,31,worked_example,6.2 Naïve Bayes
+eval_neg_10,False,,False,below_dense_threshold,0.448906,0.005512,39,formula,8.2 Activation Functions

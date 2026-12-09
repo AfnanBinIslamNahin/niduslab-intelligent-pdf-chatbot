@@ -4,7 +4,7 @@ import unittest
 from app.answer_generator import answer_question, REFUSAL
 
 
-def make_chunk(dense, lexical):
+def make_chunk(dense, lexical=None):
     return {
         "id": "test_formula_001",
         "parent_id": "test_formula",
@@ -28,7 +28,7 @@ class RetrievalGateIntegrationTests(unittest.TestCase):
             return json.dumps({
                 "status": "insufficient",
                 "answer": "",
-                "source_ids": []
+                "source_ids": [],
             })
 
         result = answer_question(
@@ -36,13 +36,13 @@ class RetrievalGateIntegrationTests(unittest.TestCase):
             retrieve_fn=lambda q, top_k: [
                 make_chunk(0.50, 0.05)
             ],
-            generate_fn=fake_generate
+            generate_fn=fake_generate,
         )
 
         self.assertFalse(called["value"])
         self.assertEqual(
             result,
-            {"answer": REFUSAL, "sources": []}
+            {"answer": REFUSAL, "sources": []},
         )
 
     def test_strong_retrieval_calls_gemini(self):
@@ -56,7 +56,7 @@ class RetrievalGateIntegrationTests(unittest.TestCase):
             return json.dumps({
                 "status": "insufficient",
                 "answer": "",
-                "source_ids": []
+                "source_ids": [],
             })
 
         result = answer_question(
@@ -64,13 +64,39 @@ class RetrievalGateIntegrationTests(unittest.TestCase):
             retrieve_fn=lambda q, top_k: [
                 make_chunk(0.80, 0.20)
             ],
-            generate_fn=fake_generate
+            generate_fn=fake_generate,
         )
 
         self.assertTrue(called["value"])
         self.assertEqual(
             result,
-            {"answer": REFUSAL, "sources": []}
+            {"answer": REFUSAL, "sources": []},
+        )
+
+    def test_strong_dense_with_weak_lexical_calls_gemini(self):
+        called = {"value": False}
+
+        def fake_generate(prompt):
+            called["value"] = True
+
+            return json.dumps({
+                "status": "insufficient",
+                "answer": "",
+                "source_ids": [],
+            })
+
+        result = answer_question(
+            "Question supported by the book?",
+            retrieve_fn=lambda q, top_k: [
+                make_chunk(0.80, 0.01)
+            ],
+            generate_fn=fake_generate,
+        )
+
+        self.assertTrue(called["value"])
+        self.assertEqual(
+            result,
+            {"answer": REFUSAL, "sources": []},
         )
 
 

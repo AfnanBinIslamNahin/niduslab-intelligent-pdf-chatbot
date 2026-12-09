@@ -1,13 +1,5 @@
 {
   "dataset_name": "NidusLab retrieval calibration pilot",
-  "reference": "Machine_Learning_Essentials.pdf",
-  "version": 1,
-  "notes": [
-    "Labels describe whether the reference book contains evidence for answering the question.",
-    "Calibration examples are used to select a dense-score rejection threshold.",
-    "Holdout examples are used only to evaluate that selected threshold.",
-    "This small pilot dataset is not sufficient to claim production-grade calibration."
-  ],
   "queries": [
     {
       "id": "pos_cal_01",
@@ -98,6 +90,139 @@
       }
     },
     {
+      "id": "pos_cal_09",
+      "split": "calibration",
+      "answerable": true,
+      "question": "In the book's spam-filter example, why is learning from examples more practical than maintaining a fixed list of suspicious words?",
+      "expected_source": {
+        "page": 5,
+        "kind": "prose",
+        "section_prefix": "1.1"
+      }
+    },
+    {
+      "id": "pos_cal_10",
+      "split": "calibration",
+      "answerable": true,
+      "question": "What does a machine learning system discover from previously collected examples?",
+      "expected_source": {
+        "page": 5,
+        "kind": "prose",
+        "section_prefix": "1.1"
+      }
+    },
+    {
+      "id": "pos_cal_11",
+      "split": "calibration",
+      "answerable": true,
+      "question": "Which learning approach uses known target outputs during training, and which discovers patterns without target labels?",
+      "expected_source": {
+        "page": 6,
+        "kind": "prose",
+        "section_prefix": "1.3"
+      }
+    },
+    {
+      "id": "pos_cal_12",
+      "split": "calibration",
+      "answerable": true,
+      "question": "How would you explain the difference between learning from labelled data and finding patterns in unlabelled data?",
+      "expected_source": {
+        "page": 6,
+        "kind": "prose",
+        "section_prefix": "1.3"
+      }
+    },
+    {
+      "id": "pos_cal_13",
+      "split": "calibration",
+      "answerable": true,
+      "question": "How can a categorical value be represented as a vector with one active position?",
+      "expected_source": {
+        "page": 6,
+        "kind": "prose",
+        "section_prefix": "1.2"
+      }
+    },
+    {
+      "id": "pos_cal_14",
+      "split": "calibration",
+      "answerable": true,
+      "question": "Why does one-hot encoding create separate binary indicators for different categories?",
+      "expected_source": {
+        "page": 6,
+        "kind": "prose",
+        "section_prefix": "1.2"
+      }
+    },
+    {
+      "id": "pos_cal_15",
+      "split": "calibration",
+      "answerable": true,
+      "question": "According to the gradient descent rule, what quantity is subtracted from the current weight to obtain the next weight?",
+      "expected_source": {
+        "page": 13,
+        "kind": "formula",
+        "parent_id": "formula_2.3.1"
+      }
+    },
+    {
+      "id": "pos_cal_16",
+      "split": "calibration",
+      "answerable": true,
+      "question": "How do the learning rate and gradient determine a parameter update?",
+      "expected_source": {
+        "page": 13,
+        "kind": "formula",
+        "parent_id": "formula_2.3.1"
+      }
+    },
+    {
+      "id": "pos_cal_17",
+      "split": "calibration",
+      "answerable": true,
+      "question": "According to the fitted house-price equation, how much does predicted price change for each additional square metre?",
+      "expected_source": {
+        "page": 16,
+        "kind": "formula",
+        "parent_id": "formula_house_price"
+      }
+    },
+    {
+      "id": "pos_cal_18",
+      "split": "calibration",
+      "answerable": true,
+      "question": "What is the effect of increasing a house's age by one year while keeping its area unchanged in the book's model?",
+      "expected_source": {
+        "page": 16,
+        "kind": "formula",
+        "parent_id": "formula_house_price"
+      }
+    },
+    {
+      "id": "pos_cal_19",
+      "split": "calibration",
+      "answerable": true,
+      "question": "Which of ridge or lasso regression can drive a coefficient all the way to zero?",
+      "expected_source": {
+        "page": 18,
+        "kind": "table",
+        "label": "Table 3.5.1"
+      }
+    },
+    {
+      "id": "pos_cal_20",
+      "split": "calibration",
+      "answerable": true,
+      "question": "How is a logistic regression score transformed into a sigmoid probability?",
+      "expected_source": {
+        "page": 20,
+        "kind": "formula",
+        "parent_id": "formula_4.1.1"
+      }
+    },
+
+    {
       "id": "neg_cal_01",
       "split": "calibration",
       "answerable": false,
@@ -153,6 +278,91 @@
       "question": "What is the current population of Bangladesh?",
       "expected_source": null
     },
+    {
+      "id": "neg_cal_09",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How does LoRA represent a transformer weight update using low-rank matrices during fine-tuning?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_10",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How does BERT use masked language modelling during pretraining?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_11",
+      "split": "calibration",
+      "answerable": false,
+      "question": "What are query, key and value projections in transformer self-attention?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_12",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How does SMOTE generate synthetic samples for an imbalanced dataset?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_13",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How can SHAP values explain the contribution of individual features to a prediction?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_14",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How does XGBoost use second-order gradient information when building decision trees?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_15",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How does Grad-CAM generate a heatmap explaining a CNN image classification?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_16",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How can a trained PyTorch model be exported to ONNX and optimized using TensorRT?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_17",
+      "split": "calibration",
+      "answerable": false,
+      "question": "Which CUDA toolkit version is required for a particular NVIDIA GPU driver?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_18",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How does a diffusion model generate images by gradually removing noise?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_19",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How should a retrieval-augmented generation system chunk documents and rerank passages before prompting an LLM?",
+      "expected_source": null
+    },
+    {
+      "id": "neg_cal_20",
+      "split": "calibration",
+      "answerable": false,
+      "question": "How can a Vision Transformer be fine-tuned on brain MRI images using patient-wise train and validation splits?",
+      "expected_source": null
+    },
+
     {
       "id": "pos_hold_01",
       "split": "holdout",

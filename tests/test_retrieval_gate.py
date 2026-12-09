@@ -1,49 +1,74 @@
-
 import unittest
 
 from app.retrieval_gate import (
     evaluate_retrieval_gate,
     DENSE_THRESHOLD,
-    LEXICAL_THRESHOLD,
 )
 
 
 class RetrievalGateTests(unittest.TestCase):
 
-    def test_both_scores_pass(self):
+    def test_strong_dense_score_passes(self):
         result = evaluate_retrieval_gate([
-            {"dense_score": 0.7699, "lexical_score": 0.1520}
+            {
+                "dense_score": 0.80,
+                "lexical_score": 0.20,
+            }
         ])
 
         self.assertTrue(result["passed"])
         self.assertEqual(result["reason"], "accepted")
 
-    def test_dense_score_fails(self):
+    def test_weak_dense_score_fails(self):
         result = evaluate_retrieval_gate([
-            {"dense_score": 0.50, "lexical_score": 0.20}
+            {
+                "dense_score": 0.50,
+                "lexical_score": 0.30,
+            }
         ])
 
         self.assertFalse(result["passed"])
+        self.assertEqual(
+            result["reason"],
+            "below_dense_threshold",
+        )
 
-    def test_lexical_score_fails(self):
+    def test_low_lexical_score_does_not_block(self):
         result = evaluate_retrieval_gate([
-            {"dense_score": 0.80, "lexical_score": 0.0645}
+            {
+                "dense_score": 0.80,
+                "lexical_score": 0.01,
+            }
         ])
 
-        self.assertFalse(result["passed"])
+        self.assertTrue(result["passed"])
 
-    def test_both_scores_fail(self):
+    def test_missing_lexical_score_does_not_block(self):
         result = evaluate_retrieval_gate([
-            {"dense_score": 0.40, "lexical_score": 0.05}
+            {
+                "dense_score": 0.80,
+            }
         ])
 
-        self.assertFalse(result["passed"])
+        self.assertTrue(result["passed"])
+        self.assertIsNone(result["lexical_score"])
 
-    def test_boundary_values_pass(self):
+    def test_invalid_lexical_score_does_not_block(self):
+        result = evaluate_retrieval_gate([
+            {
+                "dense_score": 0.80,
+                "lexical_score": 1.50,
+            }
+        ])
+
+        self.assertTrue(result["passed"])
+        self.assertIsNone(result["lexical_score"])
+
+    def test_boundary_threshold_passes(self):
         result = evaluate_retrieval_gate([
             {
                 "dense_score": DENSE_THRESHOLD,
-                "lexical_score": LEXICAL_THRESHOLD,
+                "lexical_score": 0.10,
             }
         ])
 
@@ -54,24 +79,28 @@ class RetrievalGateTests(unittest.TestCase):
 
         self.assertFalse(result["passed"])
         self.assertEqual(
-            result["reason"], "no_retrieved_chunks"
+            result["reason"],
+            "no_retrieved_chunks",
         )
 
-    def test_missing_scores_rejected(self):
+    def test_missing_dense_score_rejected(self):
         result = evaluate_retrieval_gate([
-            {"dense_score": 0.80}
+            {
+                "lexical_score": 0.50,
+            }
         ])
 
         self.assertFalse(result["passed"])
         self.assertEqual(
-            result["reason"], "missing_or_invalid_scores"
+            result["reason"],
+            "missing_or_invalid_dense_score",
         )
 
-    def test_invalid_scores_rejected(self):
+    def test_invalid_dense_score_rejected(self):
         result = evaluate_retrieval_gate([
             {
                 "dense_score": float("nan"),
-                "lexical_score": 0.20
+                "lexical_score": 0.20,
             }
         ])
 
@@ -79,8 +108,14 @@ class RetrievalGateTests(unittest.TestCase):
 
     def test_only_top_ranked_chunk_is_checked(self):
         result = evaluate_retrieval_gate([
-            {"dense_score": 0.50, "lexical_score": 0.05},
-            {"dense_score": 0.90, "lexical_score": 0.30},
+            {
+                "dense_score": 0.50,
+                "lexical_score": 0.05,
+            },
+            {
+                "dense_score": 0.90,
+                "lexical_score": 0.30,
+            },
         ])
 
         self.assertFalse(result["passed"])
@@ -88,7 +123,7 @@ class RetrievalGateTests(unittest.TestCase):
     def test_invalid_threshold_rejected(self):
         with self.assertRaises(ValueError):
             evaluate_retrieval_gate(
-                [{"dense_score": 0.8, "lexical_score": 0.2}],
+                [{"dense_score": 0.80}],
                 dense_threshold=2.0,
             )
 
@@ -96,28 +131,14 @@ class RetrievalGateTests(unittest.TestCase):
         result = evaluate_retrieval_gate([
             {
                 "dense_score": 1.50,
-                "lexical_score": 0.20
+                "lexical_score": 0.20,
             }
         ])
 
         self.assertFalse(result["passed"])
         self.assertEqual(
             result["reason"],
-            "missing_or_invalid_scores"
-        )
-
-    def test_out_of_range_lexical_score_rejected(self):
-        result = evaluate_retrieval_gate([
-            {
-                "dense_score": 0.80,
-                "lexical_score": 1.50
-            }
-        ])
-
-        self.assertFalse(result["passed"])
-        self.assertEqual(
-            result["reason"],
-            "missing_or_invalid_scores"
+            "missing_or_invalid_dense_score",
         )
 
 
