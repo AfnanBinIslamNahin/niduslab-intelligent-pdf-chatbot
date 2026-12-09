@@ -4,10 +4,13 @@ FastAPI application with error handling.
 """
 
 import logging
+from pathlib import Path
 
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.answer_generator import (
@@ -96,6 +99,15 @@ app = FastAPI(
     version="1.0.0"
 )
 
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+
+app.mount(
+    "/static",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="static"
+)
+
+
 
 # --------------------------------------------------
 # ROOT ENDPOINT
@@ -115,6 +127,11 @@ def root():
 # --------------------------------------------------
 # HEALTH CHECK
 # --------------------------------------------------
+
+@app.get("/ui", include_in_schema=False)
+def web_interface():
+    return FileResponse(FRONTEND_DIR / "index.html")
+
 
 @app.get("/health")
 def health_check():

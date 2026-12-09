@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NidusLab | Intelligent PDF Chatbot</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+
+        <a class="brand" href="/ui">
+            <span class="brand-icon">NL</span>
+
+            <span class="brand-text">
+                <strong>NidusLab</strong>
+                <small>Intelligent PDF Chatbot</small>
+            </span>
+        </a>
+
+        <div class="top-actions">
+
+            <span class="api-status">
+                <span id="apiStatusDot" class="status-dot"></span>
+                <span id="apiStatusText">Checking API...</span>
+            </span>
+
+            <button id="clearChatBtn" class="clear-button">
+                Clear chat
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="workspace">
+
+        <aside class="intro-panel">
+
+            <p class="eyebrow">DOCUMENT INTELLIGENCE</p>
+
+            <h1>
+                Understand your PDF.
+                <span>One question at a time.</span>
+            </h1>
+
+            <p class="intro-description">
+                Ask questions about your reference document
+                and receive evidence-grounded answers with
+                page-level citations.
+            </p>
+
+
+            <div class="document-card">
+
+                <div class="pdf-icon">PDF</div>
+
+                <div class="document-info">
+                    <strong>Machine Learning Essentials</strong>
+                    <small>Reference document</small>
+                </div>
+
+                <span class="active-label">ACTIVE</span>
+
+            </div>
+
+
+            <div class="suggestions">
+
+                <h3>Try asking</h3>
+
+                <button data-question="What is machine learning?">
+                    What is machine learning?
+                </button>
+
+                <button data-question="What does k-fold cross-validation do?">
+                    Explain k-fold cross-validation
+                </button>
+
+                <button data-question="What is the bias-variance trade-off?">
+                    Explain bias-variance trade-off
+                </button>
+
+                <button data-question="Which algorithms are slow to scale to big data?">
+                    Which algorithms scale poorly?
+                </button>
+
+            </div>
+
+
+            <div class="privacy-note">
+                <strong>Evidence-based answers</strong>
+                <p>
+                    Responses are grounded in the reference
+                    PDF. Unsupported questions are rejected.
+                </p>
+            </div>
+
+        </aside>
+
+
+        <section class="chat-panel">
+
+            <div class="chat-header">
+
+                <div>
+                    <h2>Chat with your document</h2>
+
+                    <p>
+                        Ask anything covered in the reference book.
+                    </p>
+                </div>
+
+                <span class="document-tag">PDF ASSISTANT</span>
+
+            </div>
+
+
+            <div
+                id="messages"
+                class="messages"
+                aria-live="polite"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">✦</div>
+
+                    <h3>Your conversation starts here</h3>
+
+                    <p>
+                        Ask a question about Machine Learning
+                        Essentials to get started.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="chatForm" class="composer">
+
+                <textarea
+                    id="questionInput"
+                    placeholder="Ask a question about your PDF..."
+                    rows="1"
+                    maxlength="2000"
+                    required
+                ></textarea>
+
+                <div class="composer-footer">
+
+                    <span>
+                        Enter to send · Shift + Enter for new line
+                    </span>
+
+                    <button id="sendButton" type="submit">
+                        Send question
+                        <span>➤</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <span>NidusLab Intelligent PDF Chatbot</span>
+        <span>Powered by Retrieval-Augmented Generation</span>
+    </footer>
+
+</div>
+
+</body>
+</html>
