@@ -35,3 +35,7 @@ data/figures/*.json
 
 # Generated unified metadata and chunks
 data/processed/*.json
+
+# Keep retrieval calibration benchmark and report
+!data/processed/retrieval_calibration_queries.json
+!data/processed/retrieval_calibration_report.json
