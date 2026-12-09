@@ -6,6 +6,7 @@ from functools import lru_cache
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from app.retrieval_gate import evaluate_retrieval_gate
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 REFUSAL = "I could not find enough information in the reference book to answer this question."
@@ -259,8 +260,16 @@ def answer_question(
 
         retrieve_fn = retrieve
     chunks = retrieve_fn(question.strip(), top_k=top_k)
+
     if not chunks:
         return {"answer": REFUSAL, "sources": []}
+
+    # Step 17: Reject weak retrieval before calling Gemini.
+    gate_result = evaluate_retrieval_gate(chunks)
+
+    if not gate_result["passed"]:
+        return {"answer": REFUSAL, "sources": []}
+
     generate_fn = generate_fn or generate_reply
     raw = generate_fn(make_prompt(question.strip(), chunks))
     return validate_reply(

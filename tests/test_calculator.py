@@ -8,7 +8,7 @@ from app.answer_generator import answer_question, REFUSAL, LLMError
 def chunk(formula_id, page=16):
     return {'id': f'formula_{formula_id}_c001', 'parent_id': f'formula_{formula_id}',
             'kind': 'formula', 'section': 'Test section', 'page': page,
-            'label': '', 'text': 'Synthetic formula evidence for unit testing.'}
+            'label': '', 'text': 'Synthetic formula evidence for unit testing.', 'dense_score': 0.80, 'lexical_score': 0.20}
 
 
 def plan(op, source, args):
