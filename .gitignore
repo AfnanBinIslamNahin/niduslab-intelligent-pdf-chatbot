@@ -32,3 +32,6 @@ data/tables/*.md
 # Generated figure content
 data/figures/*.png
 data/figures/*.json
+
+# Generated unified metadata and chunks
+data/processed/*.json
