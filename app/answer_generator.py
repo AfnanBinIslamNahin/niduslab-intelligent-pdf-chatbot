@@ -175,6 +175,8 @@ def calculate_answer(question, chunks, plan_fn=None):
         "Select exactly one calculation operation from the supplied options. "
         "Use only the question and retrieved book evidence. Never invent numbers. "
         "Use the user's new values instead of example values where supplied. "
+        "For precision, recall and F1 with TP, FP and FN, choose classification_prf when TN is not provided. "
+        "Never invent a TN value. Use classification_metrics when all four confusion matrix counts are provided. "
         "Convert percentages to probabilities when needed. Do not calculate the answer. "
         "Arguments are ordered as listed; each scalar is a single-element list, "
         "each vector is a list of its values. Copy the matching source_id exactly. "

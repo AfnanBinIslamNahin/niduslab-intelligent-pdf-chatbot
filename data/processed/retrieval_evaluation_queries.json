@@ -1,0 +1,220 @@
+{
+  "dataset_name": "NidusLab Independent Retrieval Evaluation Benchmark",
+  "version": "1.0",
+  "purpose": "Independent evaluation of retrieval performance and answerability detection.",
+  "total_queries": 30,
+  "answerable_queries": 20,
+  "unanswerable_queries": 10,
+  "queries": [
+    {
+      "id": "eval_pos_01",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is a hyperparameter, and how does it differ from a model parameter?",
+      "expected_source": {"page": 8, "kind": "prose", "section_prefix": "1.6"}
+    },
+    {
+      "id": "eval_pos_02",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is the training set used for when building a machine learning model?",
+      "expected_source": {"page": 24, "kind": "prose", "section_prefix": "5.1"}
+    },
+    {
+      "id": "eval_pos_03",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What does k-fold cross-validation do?",
+      "expected_source": {"page": 24, "kind": "prose", "section_prefix": "5.2"}
+    },
+    {
+      "id": "eval_pos_04",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What information does a binary confusion matrix summarize?",
+      "expected_source": {"page": 25, "kind": "table", "section_prefix": "5.3", "label": "Table 5.3.1"}
+    },
+    {
+      "id": "eval_pos_05",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What does a learning curve plot?",
+      "expected_source": {"page": 27, "kind": "prose", "section_prefix": "5.5"}
+    },
+    {
+      "id": "eval_pos_06",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "How do underfitting and overfitting differ?",
+      "expected_source": {"page": 17, "kind": "prose", "section_prefix": "3.3"}
+    },
+    {
+      "id": "eval_pos_07",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is the bias-variance trade-off?",
+      "expected_source": {"page": 17, "kind": "prose", "section_prefix": "3.4"}
+    },
+    {
+      "id": "eval_pos_08",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is regularisation intended to discourage in a machine learning model?",
+      "expected_source": {"page": 17, "kind": "prose", "section_prefix": "3.5"}
+    },
+    {
+      "id": "eval_pos_09",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "How is a regression residual calculated?",
+      "expected_source": {"page": 15, "kind": "formula", "section_prefix": "3.2"}
+    },
+    {
+      "id": "eval_pos_10",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "How are odds calculated from a predicted probability?",
+      "expected_source": {"page": 20, "kind": "formula", "section_prefix": "4.1"}
+    },
+    {
+      "id": "eval_pos_11",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What does cross-entropy loss measure in classification?",
+      "expected_source": {"page": 21, "kind": "prose", "section_prefix": "4.2"}
+    },
+    {
+      "id": "eval_pos_12",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What does the softmax function do with class scores?",
+      "expected_source": {"page": 21, "kind": "prose", "section_prefix": "4.3"}
+    },
+    {
+      "id": "eval_pos_13",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "How do generative and discriminative approaches differ?",
+      "expected_source": {"page": 22, "kind": "table", "section_prefix": "4.4", "label": "Table 4.4.1"}
+    },
+    {
+      "id": "eval_pos_14",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What conditional independence assumption does the Naive Bayes classifier make?",
+      "expected_source": {"page": 30, "kind": "prose", "section_prefix": "6.2"}
+    },
+    {
+      "id": "eval_pos_15",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "How do bagging and boosting differ as ensemble methods?",
+      "expected_source": {"page": 35, "kind": "table", "section_prefix": "7.2", "label": "Table 7.2.1"}
+    },
+    {
+      "id": "eval_pos_16",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is a hyperplane in a support vector machine?",
+      "expected_source": {"page": 35, "kind": "prose", "section_prefix": "7.3"}
+    },
+    {
+      "id": "eval_pos_17",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "How does a convolutional neural network process image data?",
+      "expected_source": {"page": 41, "kind": "prose", "section_prefix": "8.5"}
+    },
+    {
+      "id": "eval_pos_18",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is clustering in unsupervised learning?",
+      "expected_source": {"page": 43, "kind": "prose", "section_prefix": "9.1"}
+    },
+    {
+      "id": "eval_pos_19",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What is a Gaussian mixture model?",
+      "expected_source": {"page": 44, "kind": "prose", "section_prefix": "9.2"}
+    },
+    {
+      "id": "eval_pos_20",
+      "split": "benchmark",
+      "answerable": true,
+      "question": "What does an autoencoder learn to do?",
+      "expected_source": {"page": 46, "kind": "prose", "section_prefix": "9.3"}
+    },
+    {
+      "id": "eval_neg_01",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "What is today's USD to BDT exchange rate?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_02",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "Who is the current president of France?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_03",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "What are the opening hours of the Bangladesh National Museum?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_04",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "How can I renew a Bangladeshi passport online?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_05",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "What is the latest Node.js LTS release?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_06",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "How much does a 10000 mAh Samsung power bank cost in Bangladesh?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_07",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "Which train is scheduled from Dhaka to Cox's Bazar tomorrow morning?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_08",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "How do I back up a PostgreSQL database on macOS?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_09",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "What is the current gold price per gram in Bangladesh?",
+      "expected_source": null
+    },
+    {
+      "id": "eval_neg_10",
+      "split": "benchmark",
+      "answerable": false,
+      "question": "How do I replace the battery in a MacBook Air?",
+      "expected_source": null
+    }
+  ]
+}

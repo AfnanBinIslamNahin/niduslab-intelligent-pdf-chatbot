@@ -39,3 +39,7 @@ data/processed/*.json
 # Keep retrieval calibration benchmark and report
 !data/processed/retrieval_calibration_queries.json
 !data/processed/retrieval_calibration_report.json
+!data/processed/end_to_end_baseline_results.json
+!data/processed/end_to_end_results.json
+!data/processed/retrieval_evaluation_queries.json
+!data/processed/retrieval_evaluation_report.json

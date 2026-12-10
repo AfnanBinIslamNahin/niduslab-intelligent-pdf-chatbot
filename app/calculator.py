@@ -18,6 +18,7 @@ OPERATIONS = {
     'bayes_binary': ('2.2.1', 'prior, sensitivity, false_positive_rate'),
     'linear_prediction': ('3.1.1', 'intercept, weight, feature'),
     'classification_metrics': ('classification_metrics', 'TP, FP, FN, TN'),
+    'classification_prf': ('classification_metrics', 'TP, FP, FN'),
     'knn_vote': ('knn_vote', 'votes_for_class, k'),
     'relu': ('relu', 'z'),
     'odds': ('odds', 'probability'),
@@ -105,6 +106,29 @@ def calculate(operation, args):
     if operation == 'linear_prediction':
         b, w, x = scalar_args(args, 3)
         return f'Prediction = intercept + weight × feature\n= {f(b)} + {f(w)} × ({f(x)})\n= {f(b+w*x)}'
+
+    if operation == 'classification_prf':
+        tp, fp, fn = scalar_args(args, 3)
+
+        require(
+            all(x >= 0 and float(x).is_integer()
+                for x in (tp, fp, fn)),
+            'Counts must be nonnegative integers.'
+        )
+
+        metrics = [
+            ('Precision', tp, tp + fp),
+            ('Recall', tp, tp + fn),
+            ('F1', 2 * tp, 2 * tp + fp + fn),
+        ]
+
+        return '\n'.join(
+            f'{name} = {f(n)}/{f(d)} = {n/d:.2%}'
+            if d else
+            f'{name} = {f(n)}/{f(d)} (undefined)'
+            for name, n, d in metrics
+        )
+
     if operation == 'classification_metrics':
         tp, fp, fn, tn = scalar_args(args, 4)
         require(all(x >= 0 and x.is_integer() for x in (tp,fp,fn,tn)), 'Counts must be nonnegative integers.')

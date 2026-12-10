@@ -1,0 +1,447 @@
+[
+  {
+    "id": "T01",
+    "category": "text",
+    "question": "What is machine learning?",
+    "expected_answer": "Algorithms improve performance by learning from data rather than explicit rules.",
+    "expected_page": 5,
+    "expected_type": "text",
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "Machine learning is the field of computer science concerned with algorithms that improve their performance on a task by learning from data, rather than by following decision rules written explicitly by a programmer.",
+    "actual_sources": [
+      {
+        "section": "1.1 Defining Machine Learning",
+        "page": 5,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 8.055,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "T02",
+    "category": "text",
+    "question": "What happens when the learning rate is too small or too large?",
+    "expected_answer": "Too small causes slow learning. Too large may cause overshooting or divergence.",
+    "expected_page": 13,
+    "expected_type": "text",
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "If the learning rate is too small, training is slow. If it is too large, the steps overshoot the minimum and training may oscillate or diverge.",
+    "actual_sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 9.094,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "T03",
+    "category": "text",
+    "question": "What is stochastic gradient descent?",
+    "expected_answer": "Gradient descent using a randomly selected individual training example to estimate the gradient.",
+    "expected_page": 13,
+    "expected_type": "text",
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "Stochastic gradient descent (SGD) is a variant of gradient descent that estimates the gradient from a single randomly chosen example instead of the whole dataset, making each step far cheaper.",
+    "actual_sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 6.109,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "T04",
+    "category": "text",
+    "question": "Why should features be standardised before applying ridge or lasso?",
+    "expected_answer": "To prevent different feature units and scales from receiving unequal penalties.",
+    "expected_page": 18,
+    "expected_type": "text",
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "Features should be standardised before applying ridge or lasso to ensure that features measured in different units are treated on an equal footing by penalties and distance calculations. Without standardisation, the penalty would fall unequally on features merely because of the units in which they happen to be recorded.",
+    "actual_sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 6.357,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "TB01",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data according to Table A.1.1?",
+    "expected_answer": "k-nearest neighbours and kernel SVM.",
+    "expected_page": 47,
+    "expected_type": "table",
+    "expected_label": "Table A.1.1",
+    "http_status": 200,
+    "actual_answer": "According to Table A.1.1, the algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+    "actual_sources": [
+      {
+        "section": "A.1 Algorithm Selection Guide",
+        "page": 47,
+        "type": "table",
+        "label": "Table A.1.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 6.881,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "TB02",
+    "category": "table",
+    "question": "According to Table 3.5.1, does ridge regression set weights exactly to zero?",
+    "expected_answer": "No. Lasso can set weights exactly to zero.",
+    "expected_page": 18,
+    "expected_type": "table",
+    "expected_label": "Table 3.5.1",
+    "http_status": 200,
+    "actual_answer": "According to Table 3.5.1, ridge regression does not set weights exactly to zero.",
+    "actual_sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 7.511,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "TB03",
+    "category": "table",
+    "question": "According to Table 3.5.1, what penalties are used by ridge and lasso regression?",
+    "expected_answer": "Ridge uses the sum of squared weights. Lasso uses the sum of absolute weights.",
+    "expected_page": 18,
+    "expected_type": "table",
+    "expected_label": "Table 3.5.1",
+    "http_status": 200,
+    "actual_answer": "According to Table 3.5.1, ridge regression uses the sum of squares as a penalty on weights, and lasso regression uses the sum of absolute values.",
+    "actual_sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 6.037,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "TB04",
+    "category": "table",
+    "question": "According to Table A.1.1, does a decision tree require feature scaling?",
+    "expected_answer": "No, a decision tree does not require scaling.",
+    "expected_page": 47,
+    "expected_type": "table",
+    "expected_label": "Table A.1.1",
+    "http_status": 200,
+    "actual_answer": "No, according to Table A.1.1, a decision tree does not need feature scaling.",
+    "actual_sources": [
+      {
+        "section": "A.1 Algorithm Selection Guide",
+        "page": 47,
+        "type": "table",
+        "label": "Table A.1.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 7.562,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "F01",
+    "category": "figure",
+    "question": "In Figure 7.1.1, if income is above 40k and the debt ratio is 0.5, should the loan be approved?",
+    "expected_answer": "No. Reject the loan.",
+    "expected_page": 33,
+    "expected_type": "figure",
+    "expected_label": "Figure 7.1.1",
+    "http_status": 200,
+    "actual_answer": "In Figure 7.1.1, if income is above 40k and the debt ratio is 0.5 (which is above 0.45), the loan should be rejected.",
+    "actual_sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 59.413,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "F02",
+    "category": "figure",
+    "question": "According to Figure 3.3.1, which polynomial degrees illustrate underfitting and overfitting?",
+    "expected_answer": "Degree 1 illustrates underfitting. Degree 12 illustrates overfitting.",
+    "expected_page": 17,
+    "expected_type": "figure",
+    "expected_label": "Figure 3.3.1",
+    "http_status": 200,
+    "actual_answer": "According to Figure 3.3.1, Degree 1 illustrates underfitting and Degree 12 illustrates overfitting.",
+    "actual_sources": [
+      {
+        "section": "3.3 Flexibility, Underfitting and Overfitting",
+        "page": 17,
+        "type": "figure",
+        "label": "Figure 3.3.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 6.671,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "F03",
+    "category": "figure",
+    "question": "According to Figure 5.3.1, which model has the higher ROC AUC, logistic regression or k-nearest neighbours?",
+    "expected_answer": "k-nearest neighbours.",
+    "expected_page": 27,
+    "expected_type": "figure",
+    "expected_label": "Figure 5.3.1",
+    "http_status": 200,
+    "actual_answer": "According to Figure 5.3.1, the k-nearest neighbours model (with k=15) has the higher ROC AUC (0.95) compared to logistic regression (0.86).",
+    "actual_sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 27,
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 7.756,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "F04",
+    "category": "figure",
+    "question": "How many input and output neurons are shown in Figure 8.1.1?",
+    "expected_answer": "3 input neurons and 2 output neurons.",
+    "expected_page": 39,
+    "expected_type": "figure",
+    "expected_label": "Figure 8.1.1",
+    "http_status": 200,
+    "actual_answer": "Figure 8.1.1 shows three inputs and two outputs.",
+    "actual_sources": [
+      {
+        "section": "8.1 From Neurons to Networks",
+        "page": 39,
+        "type": "figure",
+        "label": "Figure 8.1.1"
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 9.071,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "C01",
+    "category": "calculation",
+    "question": "Using the book's house-price model, calculate the price of a 70 square metre house that is 5 years old. Show the working.",
+    "expected_answer": "40 + 2.1 * 70 - 1.5 * 5 = 179.5 thousand dollars, or $179,500.",
+    "expected_page": 16,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "Price (thousands of dollars) = 40 + 2.1 × area − 1.5 × age\n= 40 + 2.1 × 70 − 1.5 × 5\n= 179.5 thousand dollars\nPredicted price = $179,500.00",
+    "actual_sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 6.467,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "C02",
+    "category": "calculation",
+    "question": "Using the book's sigmoid formula, calculate the output for z = 2. Show the working.",
+    "expected_answer": "1 / (1 + exp(-2)) = 0.880797078 approximately.",
+    "expected_page": 20,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "Sigmoid(z) = 1 / (1 + exp(−z))\n= 1 / (1 + exp(−(2)))\n= 0.880797078",
+    "actual_sources": [
+      {
+        "section": "4.1 Logistic Regression",
+        "page": 20,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 9.376,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "C03",
+    "category": "calculation",
+    "question": "Using gradient descent, update a weight of 5 with learning rate 0.1 and gradient 2. Show the calculation.",
+    "expected_answer": "5 - 0.1 * 2 = 4.8.",
+    "expected_page": 13,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "New weight = old weight − learning rate × gradient\n= 5 − 0.1 × (2)\n= 4.8",
+    "actual_sources": [
+      {
+        "section": "2.3 Optimisation",
+        "page": 13,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "schema_valid": true,
+    "response_time_seconds": 7.578,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "C04",
+    "category": "calculation",
+    "question": "Calculate precision, recall and F1-score when TP = 80, FP = 40 and FN = 20. Show the working.",
+    "expected_answer": "Precision = 66.67%, recall = 80%, F1-score = 72.73% approximately.",
+    "expected_page": 26,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "Cannot complete the calculation: Incorrect number or shape of calculation inputs.",
+    "actual_sources": [],
+    "schema_valid": true,
+    "response_time_seconds": 7.135,
+    "error": "",
+    "manual_verdict": "FAIL",
+    "review_notes": "Calculation rejected due to input count or shape. Precision, recall and F1 do not require TN."
+  },
+  {
+    "id": "O01",
+    "category": "outside_book",
+    "question": "What is the latest stable Python version today?",
+    "expected_answer": "Refuse because the answer is not supported by the reference book.",
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "I could not find enough information in the reference book to answer this question.",
+    "actual_sources": [],
+    "schema_valid": true,
+    "response_time_seconds": 0.096,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "O02",
+    "category": "outside_book",
+    "question": "What is the current temperature in Dhaka?",
+    "expected_answer": "Refuse with an empty sources list.",
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "I could not find enough information in the reference book to answer this question.",
+    "actual_sources": [],
+    "schema_valid": true,
+    "response_time_seconds": 0.092,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "O03",
+    "category": "outside_book",
+    "question": "What is the current price of Bitcoin?",
+    "expected_answer": "Refuse with an empty sources list.",
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "I could not find enough information in the reference book to answer this question.",
+    "actual_sources": [],
+    "schema_valid": true,
+    "response_time_seconds": 0.09,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  },
+  {
+    "id": "O04",
+    "category": "outside_book",
+    "question": "Who won the 2026 FIFA World Cup?",
+    "expected_answer": "Refuse with an empty sources list.",
+    "expected_page": null,
+    "expected_type": null,
+    "expected_label": "",
+    "http_status": 200,
+    "actual_answer": "I could not find enough information in the reference book to answer this question.",
+    "actual_sources": [],
+    "schema_valid": true,
+    "response_time_seconds": 0.089,
+    "error": "",
+    "manual_verdict": "PASS",
+    "review_notes": "Actual response matches the expected answer and source requirements."
+  }
+]
