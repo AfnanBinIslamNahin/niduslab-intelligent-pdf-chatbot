@@ -1,6 +1,6 @@
-# NidusLab Intelligent PDF Chatbot
+# Intelligent PDF Chatbot
 
-An evidence-grounded PDF question-answering system developed for the NidusLab AI Software Engineer Intern assessment.
+An evidence-grounded PDF question-answering system .
 
 The application uses Retrieval-Augmented Generation (RAG) to answer questions from the reference textbook, `Machine_Learning_Essentials.pdf`, with page-level source citations.
 
@@ -399,6 +399,6 @@ niduslab-intelligent-pdf-chatbot/
 
 AI-assisted development was used and is disclosed in [AI_USAGE.md](AI_USAGE.md).
 
-## Assessment
+## 
 
-NidusLab AI Software Engineer Intern Assessment, December 2026.
+AFNAN BIN ISLAM NAHIN, December 2026.
